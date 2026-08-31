@@ -1,0 +1,104 @@
+import React from 'react';
+
+// Sample perfume product data
+const perfumes = [
+  {
+    id: 1,
+    name: "Velvet Aura No. 1",
+    subtitle: "Eau de Parfum",
+    notes: "Midnight Rose, Amber & Smoked Vanilla",
+    price: "$145",
+    image: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&q=80&w=800",
+  },
+  {
+    id: 2,
+    name: "Lumina Mist",
+    subtitle: "Extrait de Parfum",
+    notes: "Bergamot, White Tea & Sheer Musk",
+    price: "$165",
+    image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&q=80&w=800",
+  },
+  {
+    id: 3,
+    name: "Vitreous Nectar",
+    subtitle: "Eau de Parfum",
+    notes: "Golden Honey, Saffron & Sandalwood",
+    price: "$180",
+    image: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&q=80&w=800",
+  },
+];
+
+export default function Home() {
+  return (
+    <main className="min-h-screen bg-gradient-to-br from-slate-950 via-purple-950 to-rose-950 text-white selection:bg-rose-500 selection:text-white">
+      {/* Background Decorative Glows */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute -top-40 -left-40 w-96 h-96 bg-purple-600/30 rounded-full blur-3xl"></div>
+        <div className="absolute top-1/2 -right-40 w-96 h-96 bg-rose-600/30 rounded-full blur-3xl"></div>
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6 py-12">
+        {/* Navigation Header */}
+        <header className="flex items-center justify-between pb-12 border-b border-white/10 mb-16">
+          <h1 className="text-3xl font-extrabold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-rose-200 via-purple-200 to-white uppercase">
+            Velvet Aura
+          </h1>
+          <button className="px-5 py-2 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-sm font-medium transition">
+            Cart (0)
+          </button>
+        </header>
+
+        {/* Hero Section */}
+        <section className="text-center max-w-2xl mx-auto mb-20">
+          <span className="text-xs uppercase tracking-widest text-rose-300 font-semibold bg-white/5 px-4 py-1.5 rounded-full border border-white/10">
+            Artisanal Fragrances
+          </span>
+          <h2 className="text-5xl font-extrabold mt-6 tracking-tight leading-tight">
+            Ethereal Scents Encased in Glass
+          </h2>
+          <p className="mt-4 text-white/70 text-lg">
+            Experience luxury perfumes crafted with rare essences, styled in our signature liquid glass aesthetic.
+          </p>
+        </section>
+
+        {/* Liquid Glass Product Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {perfumes.map((perfume) => (
+            <div
+              key={perfume.id}
+              className="group relative rounded-3xl bg-white/10 p-6 backdrop-blur-xl border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] transition-all duration-500 hover:-translate-y-2 hover:bg-white/[0.15] hover:border-white/40"
+            >
+              {/* Image Container */}
+              <div className="h-72 w-full rounded-2xl overflow-hidden mb-6 relative">
+                <img
+                  src={perfume.image}
+                  alt={perfume.name}
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 to-transparent"></div>
+              </div>
+
+              {/* Product Info */}
+              <div className="flex justify-between items-start mb-2">
+                <div>
+                  <h3 className="text-2xl font-bold text-white tracking-wide">{perfume.name}</h3>
+                  <p className="text-xs text-rose-300 uppercase tracking-wider mt-0.5">{perfume.subtitle}</p>
+                </div>
+                <span className="text-xl font-bold text-white bg-white/10 px-3 py-1 rounded-xl backdrop-blur-md border border-white/10">
+                  {perfume.price}
+                </span>
+              </div>
+
+              <p className="text-sm text-white/70 mt-3 line-clamp-2">{perfume.notes}</p>
+
+              {/* Buy Button */}
+              <button className="mt-6 w-full py-3 rounded-2xl bg-white/20 hover:bg-rose-500/80 active:scale-95 text-white font-semibold backdrop-blur-md border border-white/30 transition-all duration-300 shadow-lg">
+                Buy Now
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+    </main>
+  );
+}
